@@ -1,0 +1,17 @@
+[
+  {
+    "label": "Debug arcade (cargo run)",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "build": {
+      "command": "cargo",
+      "args": ["build"]
+    },
+    "program": "$ZED_WORKTREE_ROOT/target/debug/practice",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    // The app is a full-screen TUI, so it needs a real terminal.
+    "terminal": "integrated",
+    "sourceLanguages": ["rust"]
+  }
+]
