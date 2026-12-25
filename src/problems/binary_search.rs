@@ -92,48 +92,4 @@ pub fn lower_bound(haystack: &[i32], target: i32) -> usize {
         }
     }
     return latest_valid_response;
-    /*
-    // binary search for an element such that we can skip redundant checks
-    let mut probes = Vec::new();
-    let index_of_taget =
-        binary_search(haystack, target, &mut probes).unwrap_or_else(|| haystack.len());
-
-    // find lower bound linear search
-    let mut lower = index_of_taget;
-    loop {
-        if (lower - 1) >= 0 && haystack[lower - 1] >= target {
-            lower -= 1;
-        } else {
-            break;
-        }
-    }
-
-    return lower;
-    */
 }
-
-/*
-*
-*
-*  let mut probes = Vec::new();
-
-let res = binary_search(haystack, target, &mut probes);
-
-let match_idx = res.unwrap_or_else(|| haystack.len());
-if match_idx == haystack.len() {
-    return match_idx;
-} else {
-    let mut last_valid_idx = match_idx;
-    loop {
-        if last_valid_idx <= 0 {
-            // no more indexes to check, lower bound is first slot.
-            return last_valid_idx;
-        } else {
-
-            let next_idx = last_valid_idx - 1;
-
-
-        }
-    }
-}
-*/
