@@ -10,5 +10,10 @@
 //! `moves`. The optimal solution takes `2^n - 1` moves.
 
 pub fn hanoi(n: u32, from: usize, to: usize, via: usize, moves: &mut Vec<(usize, usize)>) {
-    todo!()
+    if n == 0 {
+        return;
+    }
+    hanoi(n - 1, from, via, to, moves);
+    moves.push((from, to));
+    hanoi(n - 1, via, to, from, moves);
 }
