@@ -9,6 +9,9 @@
 
 /// Repeatedly swap adjacent out-of-order pairs.
 pub fn bubble_sort(arr: &mut [i32], frames: &mut Vec<Vec<i32>>) {
+    if arr.len() == 0 {
+        return;
+    }
     loop {
         let mut cursor = 0;
         let mut change_made = false;
@@ -120,23 +123,81 @@ fn find_smallest(arr: &[i32], starting_idx: usize) -> Option<usize> {
 /// that works on indices of the whole array, so each frame captures the
 /// whole array and not just a sub-slice.
 pub fn quick_sort(arr: &mut [i32], frames: &mut Vec<Vec<i32>>) {
-
-    let avg_
-
-
-
+    quick_sort_range(arr, 0, arr.len(), frames)
 }
 
+fn quick_sort_range(arr: &mut [i32], lo: usize, hi: usize, frames: &mut Vec<Vec<i32>>) {
+    // end conditions / invalid states
+    if arr.len() == 0 {
+        return;
+    }
+    if arr.len() == 1 || lo >= hi {
+        return;
+    }
 
-fn quick_sort_range(arr: &mut[i32], lo:usize, hi:usize, frames:&mut Vec<Vec<i32>>) {
+    let bisect = find_partition(arr, lo, hi);
 
+    let mut sm_buf: Vec<i32> = vec![];
+    let mut eq_buf: Vec<i32> = vec![];
+    let mut lg_buf: Vec<i32> = vec![];
 
+    for idx in lo..hi {
+        if arr[idx] < bisect {
+            sm_buf.push(arr[idx])
+        } else if arr[idx] == bisect {
+            eq_buf.push(arr[idx])
+        } else {
+            lg_buf.push(arr[idx])
+        }
+    }
 
+    let sm_end = lo + sm_buf.len();
+    let lg_start = sm_end + eq_buf.len();
 
+    let mut idx = lo;
+    for value in sm_buf {
+        arr[idx] = value.clone();
+        idx += 1;
+    }
+    for value in eq_buf {
+        arr[idx] = value.clone();
+        idx += 1;
+    }
+    for value in lg_buf {
+        arr[idx] = value.clone();
+        idx += 1;
+    }
+
+    frames.push(arr.to_vec());
+
+    quick_sort_range(arr, lo, sm_end, frames);
+    quick_sort_range(arr, lg_start, hi, frames);
 }
 
-fn find_median(arr: &[i32]) -> i32 {
+/// Returns the closet number to the avg in the provided array (double pass bisection)
+/// Returns 0 if array is empty.
+fn find_partition(arr: &[i32], lo: usize, hi: usize) -> i32 {
+    if lo >= hi {
+        return arr[lo];
+    }
+    if arr.len() == 0 {
+        return 0;
+    }
 
+    let mut total = 0;
+    for idx in lo..hi {
+        total += arr[idx];
+    }
 
+    let approx_avg = total / (hi - lo) as i32;
 
+    let mut bisect: i32 = arr[lo]; // arr is atleast one item long and we must return one of the items. 
+    for idx in lo..hi {
+        let diff = arr[idx] - approx_avg;
+        let bisect_diff = bisect - approx_avg;
+        if diff.abs() < bisect_diff.abs() {
+            bisect = arr[idx];
+        }
+    }
+    return bisect;
 }
